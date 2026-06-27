@@ -1,0 +1,69 @@
+name: LArchet
+options:
+  bundleIdPrefix: com.jac
+  developmentLanguage: fr
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    # Swift 5 language mode — keeps the AVAudioEngine real-time render code free of
+    # strict-concurrency churn while still building Observation cleanly. Matches the
+    # Atelier native audio stack (Le Ferblantier, Le Fredon).
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: 9WZ66DZ69J
+    CODE_SIGN_STYLE: Automatic
+    DEAD_CODE_STRIPPING: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+
+targets:
+  LArchet:
+    type: application
+    platform: iOS
+    sources:
+      - path: LArchet
+    info:
+      path: LArchet/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: L'Archet
+        CFBundleName: LArchet
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        NSHumanReadableCopyright: "© 2026 Jacques Gautreau"
+        CFBundleDevelopmentRegion: fr
+        CFBundleLocalizations: [fr, en]
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        # iPad-first: the full-screen canvas wants the whole glass, any orientation.
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        # iPad-first, iPhone works too.
+        TARGETED_DEVICE_FAMILY: "1,2"
+        IPHONEOS_DEPLOYMENT_TARGET: "26.0"
+        PRODUCT_BUNDLE_IDENTIFIER: com.jac.LArchet
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+
+schemes:
+  LArchet:
+    build:
+      targets:
+        LArchet: all
+    run:
+      config: Debug
+    archive:
+      config: Release
